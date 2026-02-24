@@ -34,9 +34,8 @@ public:
     }
   }
   ~agen() {
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < numcont; i++) {
       delete trusta[i];
-      numcont--;
     }
   }
   bool sumcont(std::string &nominem, int &num, int &edad, int &numcont) {
@@ -59,19 +58,23 @@ public:
     for (int i = 0; i < numcont; i++) {
       std::cout << i << ".\n";
       trusta[i]->listnum();
+      if (trusta[i] == nullptr) {
+        i++;
+      }
     }
   }
   void zoekpernaam(const std::string &nomen) const {
     for (int i = 0; i < numcont; i++) {
       // trusta[i]->nominem;
+      bool trakshis{};
       if (nomen == trusta[i]->nominem) {
         std::cout << "nombre encontrado, te referias a " << trusta[i]->nominem
                   << "?\n";
+        bool trakshis = true;
 
-      }
-
-      else if (i > numcont) {
-        std::cout << "no se encontro el contacto saludos\n";
+      } else if (numcont == i && trakshis != true) {
+        std::cout << "no hay no existe \n";
+        bool trakshis = false;
       }
     }
   }
@@ -80,6 +83,8 @@ public:
       if (trusta[i]->nominem == nomen) {
         std::cout << "contacto de nombre: " << nomen << "eliminado\n";
         delete trusta[i];
+        trusta[i] = nullptr;
+        numcont--;
       } else if (i >= 11) {
         std::cout << "contacto no encontrado ponte serio pls\n";
       }
